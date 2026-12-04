@@ -10,6 +10,7 @@ import {
 import { requireClerkAuth } from "../middleware/requireClerkAuth";
 import { validateRequest } from "../middleware/validateRequest";
 import { validateEmployee } from "../middleware/requestvalidators";
+import { requireAdmin } from "../middleware/requireAdmin";
 
 const router = Router();
 
@@ -23,6 +24,6 @@ router.post(
   createEmployee
 );
 
-router.delete("/", deleteEmployee);
+router.delete("/", requireAdmin, deleteEmployee);
 
 export default router;
