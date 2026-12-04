@@ -7,6 +7,7 @@ import {
   deleteRole,
 } from "../controllers/roleController";
 
+import { requireClerkAuth } from "../middleware/requireClerkAuth";
 import { validateRequest } from "../middleware/validateRequest";
 import { validateRole } from "../middleware/requestvalidators";
 
@@ -16,6 +17,7 @@ router.get("/", getRoles);
 
 router.post(
   "/",
+  requireClerkAuth,
   validateRequest(validateRole),
   createRole
 );

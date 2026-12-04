@@ -13,11 +13,15 @@ export async function getRoles(): Promise<Role[]> {
   return response.json();
 }
 
-export async function createRole(newRole: Role): Promise<Role> {
+export async function createRole(
+  newRole: Role,
+  token: string
+): Promise<Role> {
   const response = await fetch(`${API_BASE_URL}/api/roles`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(newRole),
   });

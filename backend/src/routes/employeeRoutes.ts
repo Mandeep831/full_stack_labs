@@ -1,4 +1,3 @@
-
 import { Router } from "express";
 
 import {
@@ -8,6 +7,7 @@ import {
   deleteEmployee,
 } from "../controllers/employeeController";
 
+import { requireClerkAuth } from "../middleware/requireClerkAuth";
 import { validateRequest } from "../middleware/validateRequest";
 import { validateEmployee } from "../middleware/requestvalidators";
 
@@ -18,6 +18,7 @@ router.get("/", getEmployees);
 
 router.post(
   "/",
+  requireClerkAuth,
   validateRequest(validateEmployee),
   createEmployee
 );
