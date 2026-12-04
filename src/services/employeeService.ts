@@ -7,7 +7,8 @@ import {
 
 export async function addEmployee(
   departmentName: string,
-  employee: Employee
+  employee: Employee,
+  token: string
 ): Promise<string | null> {
   const departments = await getDepartments();
 
@@ -31,7 +32,9 @@ export async function addEmployee(
     await createEmployee(departmentName, {
       firstName: employee.firstName.trim(),
       lastName: employee.lastName.trim(),
-    });
+    },
+  token
+);
 
     return null;
   } catch (error) {

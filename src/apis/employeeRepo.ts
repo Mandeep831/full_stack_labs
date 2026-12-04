@@ -1,4 +1,3 @@
-
 import type { Department } from '../../shared/types/Department';
 import type { Employee } from '../../shared/types/Employee';
 
@@ -36,7 +35,8 @@ export async function getEmployees(
 
 export async function createEmployee(
   departmentName: string,
-  employee: Employee
+  employee: Employee,
+  token:string
 ): Promise<Employee> {
   const response = await fetch(
     `${API_BASE_URL}/api/employees`,
@@ -44,6 +44,7 @@ export async function createEmployee(
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify({
         departmentName,

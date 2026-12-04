@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import type { Department } from '../shared/types/Department';
 import { Routes, Route, Navigate } from 'react-router-dom';
@@ -38,20 +37,20 @@ function App() {
         <Route
           path="employees"
           element={
-            loading ? (
-              <p>Loading departments...</p>
-            ) : error ? (
-              <p role="alert">{error}</p>
-            ) : (
-              <>
-                <EmployeeDirectory departments={departmentList} />
+            <>
+              {loading && <p>Loading departments...</p>}
 
-                <AddEmployee
-                  departments={departmentList}
-                  onEmployeeAdded={loadDepartments}
-                />
-              </>
-            )
+              {error && <p role="alert">{error}</p>}
+
+              {!loading && !error && (
+                <EmployeeDirectory departments={departmentList} />
+              )}
+
+              <AddEmployee
+                departments={departmentList}
+                onEmployeeAdded={loadDepartments}
+              />
+            </>
           }
         />
 

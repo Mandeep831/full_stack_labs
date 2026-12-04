@@ -2,7 +2,7 @@
 import type { Role } from '../../shared/types/Role';
 import { createRole, getRoles } from '../apis/roleRepo';
 
-export async function addRole(newRole: Role): Promise<{
+export async function addRole(newRole: Role, token: string): Promise<{
   role: Role | null;
   error: string;
 }> {
@@ -51,7 +51,9 @@ export async function addRole(newRole: Role): Promise<{
       firstName,
       lastName,
       role: roleName,
-    });
+    },
+    token
+  );
 
     return {
       role: createdRole,
